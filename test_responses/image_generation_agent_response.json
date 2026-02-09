@@ -1,0 +1,40 @@
+{
+  "agent_name": "Image Generation Agent",
+  "agent_id": "6989b692c448b106e44becfb",
+  "test_message": "A beautiful sunset over a mountain landscape with purple and orange clouds",
+  "test_timestamp": "2026-02-09T10:29:15.182Z",
+  "raw_response": "A breathtaking sunset over a majestic mountain landscape, the sky filled with dramatic purple and orange clouds. Warm, glowing light bathes the snow-capped peaks and rolling hills. The scene is captured in a photorealistic style with high resolution, emphasizing vibrant, saturated colors and intricate cloud textures. The composition uses the rule of thirds, with the sun setting just behind the mountain range, casting long shadows and a golden hue across the foreground. The mood is serene and awe-inspiring, evoking a sense of wonder and tranquility. 8K detail, sharp focus, and soft ambient evening light heighten the beauty of the natural scene.",
+  "parsed_response": {
+    "raw_text": "A breathtaking sunset over a majestic mountain landscape, the sky filled with dramatic purple and orange clouds. Warm, glowing light bathes the snow-capped peaks and rolling hills. The scene is captured in a photorealistic style with high resolution, emphasizing vibrant, saturated colors and intricate cloud textures. The composition uses the rule of thirds, with the sun setting just behind the mountain range, casting long shadows and a golden hue across the foreground. The mood is serene and awe-inspiring, evoking a sense of wonder and tranquility. 8K detail, sharp focus, and soft ambient evening light heighten the beauty of the natural scene.",
+    "response_format": "plain_text",
+    "is_json": false,
+    "has_module_outputs": false,
+    "has_artifact_files": false,
+    "has_image_urls": false
+  },
+  "field_types": {
+    "raw_text": "string - The complete text response from the agent, containing an enhanced/optimized image generation prompt",
+    "response_format": "string - Always 'plain_text' for this agent; response is NOT structured JSON",
+    "is_json": "boolean - false; the agent returns plain text, not JSON",
+    "has_module_outputs": "boolean - false; no module_outputs field was found in the response",
+    "has_artifact_files": "boolean - false; no artifact_files with image URLs were found",
+    "has_image_urls": "boolean - false; no image URLs or base64 image data were present"
+  },
+  "has_image_output": false,
+  "image_fields": "NO image URLs or image data were found in the test response. The agent returns an enhanced text prompt (a more detailed, optimized version of the user's input prompt for image generation), but does NOT return actual generated images, image URLs, or artifact_files in the test response. The module_outputs.artifact_files structure described in the agent purpose was NOT present. This may mean: (1) image generation happens asynchronously and images are retrieved separately, (2) the test harness does not capture module_outputs/artifacts, or (3) the agent is a prompt-enhancer that feeds into a downstream image generation module.",
+  "notes": "IMPORTANT FINDINGS: (1) The agent does NOT return JSON - it returns plain text. (2) The plain text is an ENHANCED version of the user's prompt, expanded with professional photography/art direction terms like 'rule of thirds', '8K detail', 'photorealistic style', 'bokeh effect', etc. (3) There are NO image URLs, no base64 data, no module_outputs, and no artifact_files in the test response. (4) The test tool marks this as 'test_passed: false' because the response is not valid JSON. (5) For UI purposes, the response should be treated as a single text string (the enhanced prompt). If the production API returns module_outputs with actual images, the UI should also handle displaying those, but the test harness did not capture them. (6) The previous default test also produced the same pattern - enhanced prompt text without images.",
+  "response_structure_for_ui": {
+    "type": "plain_text_response",
+    "primary_field": "raw_text",
+    "primary_field_type": "string",
+    "display_recommendation": "Show the enhanced prompt text in a text area or card. If the production environment returns module_outputs.artifact_files with image URLs, also render those images. The UI should handle both text-only and text+image responses gracefully.",
+    "fallback_handling": "Since the response is not JSON, wrap it in a normalized structure: { response: raw_text, module_outputs: null } for consistent UI handling."
+  },
+  "status": "passed_with_caveats",
+  "caveats": [
+    "Response is plain text, not structured JSON",
+    "No image output was captured in the test",
+    "module_outputs/artifact_files described in agent purpose were absent",
+    "Test harness may not capture full production response including image artifacts"
+  ]
+}

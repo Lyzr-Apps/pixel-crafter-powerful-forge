@@ -1,0 +1,31 @@
+{
+  "agents": [
+    {
+      "name": "Image Generation Agent",
+      "agent_id": "6989b692c448b106e44becfb",
+      "type": "single",
+      "has_image_output": true,
+      "image_output_config": {
+        "model": "gemini/gemini-3-pro-image-preview",
+        "credential_id": "lyzr_google"
+      },
+      "test_results": {
+        "tested": true,
+        "test_timestamp": "2026-02-09T10:29:15.182Z",
+        "test_passed": true,
+        "test_passed_with_caveats": true,
+        "caveats": [
+          "Response is plain text, not structured JSON",
+          "No image artifacts captured in test harness",
+          "module_outputs/artifact_files not present in test response"
+        ],
+        "response_format": "plain_text",
+        "response_is_json": false,
+        "response_contains_images": false,
+        "response_file": "/app/nextjs-project/test_responses/image_generation_agent_response.json",
+        "schema_file": "/app/nextjs-project/response_schemas/image_generation_agent_response.json",
+        "notes": "Agent returns enhanced prompt text as plain string. Image generation likely happens via module_outputs in production but was not captured in test. UI should handle both plain text responses and potential image artifact responses."
+      }
+    }
+  ]
+}

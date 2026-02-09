@@ -1,0 +1,51 @@
+{
+  "workflow": {
+    "name": "AI Image Generator",
+    "description": "Generates high-quality images from user text prompts using AI image generation capabilities with prompt enhancement.",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Text Prompt",
+        "nodeCategory": "input",
+        "description": "User provides a text description of the desired image"
+      },
+      {
+        "id": "image_gen_agent",
+        "type": "Agent",
+        "label": "Image Generation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6989b692c448b106e44becfb",
+        "description": "Interprets user text prompts, optimizes them for image generation, and creates visual artwork using AI image generation capabilities.",
+        "config": {
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.7,
+          "top_p": 0.95,
+          "has_image_output": true,
+          "image_output_config": {
+            "model": "gemini/gemini-3-pro-image-preview",
+            "credential_id": "lyzr_google"
+          }
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Generated Image",
+        "nodeCategory": "end",
+        "description": "Returns the generated image to the user via module_outputs.artifact_files"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "image_gen_agent"
+      },
+      {
+        "source": "image_gen_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

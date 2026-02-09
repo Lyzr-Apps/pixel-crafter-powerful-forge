@@ -1,0 +1,15 @@
+{
+  "agent_name": "Image Generation Agent",
+  "agent_id": "6989b692c448b106e44becfb",
+  "test_message": "A beautiful sunset over a mountain landscape with purple and orange clouds",
+  "expected_purpose": "Generate images from text prompts. Returns response text and module_outputs with generated image files.",
+  "timestamp": "2026-02-09T10:29:15.182299",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "A breathtaking sunset over a majestic mountain landscape, the sky filled with dramatic purple and orange clouds. Warm, glowing light bathes the snow-capped peaks and rolling hills. The scene is captured in a photorealistic style with high resolution, emphasizing vibrant, saturated colors and intricate cloud textures. The composition uses the rule of thirds, with the sun setting just behind the mountain range, casting long shadows and a golden hue across the foreground. The mood is serene and awe-inspiring, evoking a sense of wonder and tranquility. 8K detail, sharp focus, and soft ambient evening light heighten the beauty of the natural scene."
+  },
+  "raw_response": "A breathtaking sunset over a majestic mountain landscape, the sky filled with dramatic purple and orange clouds. Warm, glowing light bathes the snow-capped peaks and rolling hills. The scene is captured in a photorealistic style with high resolution, emphasizing vibrant, saturated colors and intricate cloud textures. The composition uses the rule of thirds, with the sun setting just behind the mountain range, casting long shadows and a golden hue across the foreground. The mood is serene and awe-inspiring, evoking a sense of wonder and tranquility. 8K detail, sharp focus, and soft ambient evening light heighten the beauty of the natural scene."
+}

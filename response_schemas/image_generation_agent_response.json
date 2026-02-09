@@ -1,0 +1,43 @@
+{
+  "agent_name": "Image Generation Agent",
+  "agent_id": "6989b692c448b106e44becfb",
+  "agent_purpose": "Image generation prompt enhancer. Takes text prompts and returns enhanced/optimized image generation prompts as plain text. May also return module_outputs with artifact_files containing generated images in production, but test response is plain text only.",
+  "description": "Image generation agent that enhances text prompts with professional photography and art direction terms. Returns plain text response (not structured JSON). The response is an optimized, detailed version of the input prompt suitable for downstream image generation. In production, may include module_outputs.artifact_files with actual generated image URLs.",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Image Generation Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": null,
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "Certainly! Here\u2019s a sample response based on an example user prompt:\n\n**User prompt:**  \n\"A cozy cabin in the woods during winter\"\n\n**Optimized image generation prompt:**  \nA charming log cabin nestled among snow-covered pine trees, soft smoke rising from the chimney, warm golden light glowing through frosted windows, gentle snowfall creating a peaceful atmosphere, twilight sky in cool blue and violet tones, detailed textures on the wooden cabin and snowy forest floor, cozy and inviting mood, photorealistic style, high resolution, sharp focus, rule of thirds composition for balanced framing.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)"
+}
